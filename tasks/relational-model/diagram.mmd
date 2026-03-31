@@ -1,0 +1,51 @@
+erDiagram
+    RAW_MESSAGES ||--o{ LOGS : has
+    RAW_MESSAGES ||--|| TRANSACTIONS : maps_to
+    TRANSACTIONS ||--|| TRANSACTION_DETAILS : has
+    TRANSACTIONS ||--o{ TRANSACTION_TAGS : labeled_by
+    TAGS ||--o{ TRANSACTION_TAGS : used_by
+
+    RAW_MESSAGES {
+        int id PK
+        text raw_data
+        varchar format
+        timestamp received_at
+    }
+
+    TRANSACTIONS {
+        int id PK
+        int raw_message_id FK
+        varchar transaction_ref
+        decimal amount
+        varchar currency
+        varchar status
+        timestamp created_at
+    }
+
+    LOGS {
+        int id PK
+        int raw_message_id FK
+        text message
+        varchar log_level
+        timestamp created_at
+    }
+
+    TRANSACTION_DETAILS {
+        int id PK
+        int transaction_id FK
+        varchar mti
+        varchar processing_code
+        varchar response_code
+        timestamp created_at
+    }
+
+    TAGS {
+        int id PK
+        varchar name
+    }
+
+    TRANSACTION_TAGS {
+        int transaction_id FK
+        int tag_id FK
+        timestamp created_at
+    }
